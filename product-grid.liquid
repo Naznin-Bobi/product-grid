@@ -1,0 +1,321 @@
+
+<style>
+        .id_{{ section.id }} {
+            padding: 10px 25px;
+        }
+
+        .id_{{ section.id }} .container {
+            max-width: 100%;
+            width: 100%;
+            margin: 0px auto;
+        }
+
+        .id_{{ section.id }} .cus-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            align-items: flex-start;
+        }
+
+        .id_{{ section.id }} .cus-col {
+            max-width: calc(50% - 2px);
+            width: 100%;
+        }
+
+        .id_{{ section.id }} a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .id_{{ section.id }} .single-product svg,
+        .id_{{ section.id }} .single-product img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 300/375;
+            object-fit: cover;
+        }
+
+        .id_{{ section.id }} .single-product .image-box {
+            background-color: #fafafa;
+        }
+
+        .id_{{ section.id }} .single-product h3.product-title {
+            font-family: "Poppins", serif;
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 400;
+            color: #000;
+            margin: 16px 0px 2px;
+        }
+
+        .id_{{ section.id }} .single-product p.product-price {
+            font-family: "Poppins", serif;
+            font-size: 12px;
+            line-height: 18px;
+            font-weight: 400;
+            color: #000;
+            margin: 0px 0px 20px;
+        }
+
+        .id_{{ section.id }} .single-box {
+            position: relative;
+        }
+
+        .id_{{ section.id }} .single-box img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 678/650;
+            object-fit: cover;
+        }
+
+        .id_{{ section.id }} .single-box .content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .id_{{ section.id }} .single-box .content::after {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background-color: #fff;
+            opacity: 0.2;
+        }
+
+        .id_{{ section.id }} .sticky {
+            position: sticky;
+            top: 0;
+        }
+
+        .id_{{ section.id }} .single-box h4.sub-title {
+            font-family: "Poppins", serif;
+            font-size: 15px;
+            line-height: 22px;
+            font-weight: 400;
+            color: #000;
+            margin: 0px;
+        }
+
+        .id_{{ section.id }} .single-box h2.title {
+            font-family: "Arapey", serif;
+            font-size: 40px;
+            line-height: 36px;
+            font-weight: 400;
+            color: #000;
+            margin: 4px 0px 20px;
+        }
+
+        .id_{{ section.id }} .single-box p.text {
+            font-family: "Poppins", serif;
+            font-size: 16px;
+            line-height: 24px;
+            font-weight: 400;
+            color: #000;
+            margin: 0px 0px 0px;
+        }
+
+
+        .id_{{ section.id }} .btn {
+            font-size: 16px;
+            line-height: 100%;
+            font-weight: 500;
+            font-family: "Poppins", serif;
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 24px;
+            color: #fff;
+            background-color: #000;
+            margin: 24px 0px 0px;
+        }
+   .id_{{ section.id }} #quantity{
+     display:none;
+   }
+
+  
+ .id_{{ section.id }} .add-to-card-btn{
+   
+ }
+
+ .id_{{ section.id }} .sold-out-btn{
+   
+ }
+
+
+  
+
+        @media(max-width:767px) {
+            .id_{{ section.id }} {
+                padding: 10px 0px;
+            }
+
+            .id_{{ section.id }} .cus-main-row {
+                flex-direction: column-reverse;
+            }
+
+            .id_{{ section.id }} .cus-col {
+                max-width: 100%;
+            }
+
+            .id_{{ section.id }} .sticky {
+                position: relative;
+            }
+
+            .id_{{ section.id }} .cus-produc-grid {
+                width: calc(100% * 2);
+                flex-wrap: nowrap;
+            }
+
+            .id_{{ section.id }} .cus-produc-grid .cus-col {
+                max-width: calc(50% - 2px);
+            }
+
+            .id_{{ section.id }} .cus-main-product-grid {
+                overflow: scroll;
+                padding: 10px 25px;
+                box-sizing: border-box;
+            }
+
+
+        }
+    </style>
+
+    <section class="id_{{ section.id }}">
+        <div class="container">
+            <div class="cus-row cus-main-row">
+                <div class="cus-col">
+                    <div class="cus-main-product-grid">
+                        <div class="cus-row cus-produc-grid">
+                          
+                           {% if section.settings.collection %}
+                              {% assign collection = collections[section.settings.collection] %}
+                             
+                                {% for product in collection.products limit: section.settings.show-product %}
+                            <div class="cus-col">
+                                <!-- <a href=""> -->
+                                    <div class="single-product">
+                                        <div class="image-box">
+                                          {% if product.featured_image %}
+                                                <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}" width="100%" height="auto">               
+                                             {% else %}
+                                             <img src="//via.placeholder.com/237x237" width="100%" height="auto">
+                                             {% endif %}
+                                        </div>
+                                        <h3 class="product-title">{{ product.title }}</h3>
+                                        <p class="product-price">{{ product.price | money }}</p>
+                                        {% if product.available %}
+                                        <form method="post" action="/cart/add">
+                                        <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+                                        <input min="1" type="number" id="quantity" name="quantity" value="1"/>
+                                        <input type="submit" value="Add to Cart" class="add-to-card-btn" />
+                                        </form>
+                                        {% else %}
+                                         <button class="sold-out-btn">Sold Out</button>
+                                        {% endif %}
+                                    </div>
+                                <!-- </a> -->
+                            </div>
+                                        {% endfor %}
+                            {% else %}
+                              <p>No collection selected.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="cus-col sticky">
+                    <div class="single-box">
+                      {% if section.settings.img != blank %}
+                         <img src="{{ section.settings.img | image_url }}" alt="{{ section.settings.img.alt }}" width="100%" height="auto">
+                      {% else %}
+                          {{ "image" | placeholder_svg_tag: "placeholder-svg placeholder" }}
+                      {% endif %}
+
+                        <div class="content">
+                            <h4 class="sub-title">{{ section.settings.sub-title }}</h4>
+                            <h2 class="title">{{ section.settings.title }}</h2>
+                            <p class="text">{{ section.settings.text }}</p>
+
+                             {% if section.settings.btn-link != blank %}
+                            <a class="btn" href="{{ section.settings.btn-link }}">{{ section.settings.btn-text }}</a>
+                               {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+{% schema %}
+  {
+    "name": "Features Product Grid",
+    "settings": [
+      {
+        "type": "image_picker",
+        "label": "Select Image",
+        "id": "img"
+      },
+      {
+        "type": "text",
+        "label": "Sub Title",
+        "id": "sub-title",
+        "default":"BOLD NEUTRALS"
+      },
+      {
+        "type": "text",
+        "label": "Title",
+        "id": "title",
+        "default":"Resort Essentials"
+      },
+      {
+        "type": "text",
+        "label": "Text",
+        "id": "text",
+        "default":"Light & breezy styles"
+      },
+      {
+        "type": "text",
+        "label": "Button Text",
+        "id": "btn-text",
+        "default":"SHOP NOW"
+      },
+      {
+        "type": "url",
+        "label": "Button Link",
+        "id": "btn-link"
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "Select Collection",
+        "info": "Choose a collection to display products from."
+      },
+      {
+        "type": "range",
+        "min": 2,
+        "max": 4,
+        "label": "Show Product",
+        "id": "show-product",
+        "default": 4
+      }
+    ],
+    "presets": [
+      {
+        "name": "Features Product Grid"
+      }
+    ]
+  }
+{% endschema %}
